@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESTORANINIZ — Dadın yeni ünvanı</title>
+  <meta name="description" content="Universal premium restoran və onlayn yemək sifarişi şablonu. Dadın yeni ünvanı." />
+
+  <!-- Google Fonts with full Latin-Extended support for Azerbaijani diacritics (ə, ö, ü, ğ, ş, ç, ı) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Purple Light Effects -->
+  <div class="ambient-lights" aria-hidden="true">
+    <div class="light-orb orb-1"></div>
+    <div class="light-orb orb-2"></div>
+    <div class="light-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Ana səhifə">
+        <span class="logo-emblem" id="headerLogoEmblem" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7e29c" />
+                <stop offset="50%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#9e761d" />
+              </linearGradient>
+              <linearGradient id="purpleGrad" x1="10" y1="8" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#6d28d9" />
+              </linearGradient>
+            </defs>
+            <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" stroke="url(#goldGrad)" stroke-width="1.8" fill="rgba(18, 14, 28, 0.9)" />
+            <polygon points="22,7 35,14.5 35,29.5 22,37 9,29.5 9,14.5" stroke="url(#purpleGrad)" stroke-width="1" stroke-opacity="0.7" fill="none" />
+            <path d="M22 14L29 22L22 30L15 22L22 14Z" stroke="url(#goldGrad)" stroke-width="1.8" fill="rgba(212, 175, 55, 0.14)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="headerBrandName">RESTORANINIZ</span>
+          <span class="brand-tagline" id="headerTagline">Premium Mətbəx &amp; Onlayn Sifariş</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Əsas menyu">
+        <a href="#top" class="nav-link active">Ana Səhifə</a>
+        <a href="#menu" class="nav-link">Menyu</a>
+        <a href="#experience" class="nav-link">Özəlliklər</a>
+        <a href="#contact" class="nav-link">Əlaqə</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="admin-nav-btn" id="openAdminBtn" title="Admin Panel" aria-label="Admin Paneli aç">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span class="admin-btn-label">Admin</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openOrdersBtn" title="Sifarişlərim" aria-label="Sifariş tarixçəsi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" />
+          </svg>
+          <span class="orders-dot hidden" id="activeOrderDot"></span>
+        </button>
+
+        <button type="button" class="icon-btn" id="favFilterToggle" title="Sevimlilər" aria-label="Sevimli məhsullar" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21s-7-4.5-9.2-8.6C1 9 2.6 5 6.4 4.3c2.2-.4 4.3.6 5.6 2.3 1.3-1.7 3.4-2.7 5.6-2.3 3.8.7 5.4 4.7 3.6 8.1C19 16.5 12 21 12 21z" />
+          </svg>
+          <span class="badge-pill hidden" id="favCountBadge">0</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Səbəti aç">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="cart-trigger-label">Səbət</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mobil menyunu aç" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+      <a href="#top" class="mobile-nav-link">Ana Səhifə</a>
+      <a href="#menu" class="mobile-nav-link">Menyu</a>
+      <a href="#experience" class="mobile-nav-link">Özəlliklər</a>
+      <a href="#contact" class="mobile-nav-link">Əlaqə</a>
+      <button type="button" class="mobile-nav-link mobile-admin-trigger" id="mobileAdminTrigger">⚙️ Admin Panel</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span id="heroEyebrowText">Onlayn Menyu &amp; Sürətli Sifariş Şablonu</span>
+            <span class="demo-pill">DEMO</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitleText">Dadın yeni ünvanı</h1>
+
+          <p class="hero-subtitle" id="heroSubtitleText">
+            Özəl təamlar, müasir vitrin və rahat sifariş təcrübəsi. Restoran adı, loqo, əlaqə məlumatları və məhsulları Admin Paneldən idarə edin.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#menu" class="btn btn-gold">
+              <span>Menyunu kəşf et</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-outline-purple" id="heroOrderBtn">
+              <span>Sifariş ver</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value" id="heroMetricProducts">0</span>
+              <span class="metric-label">Aktiv məhsul</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value" id="heroMetricCategories">0</span>
+              <span class="metric-label">Kateqoriya</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value">Demo</span>
+              <span class="metric-label">Təhlükəsiz rejim</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisualContainer">
+          <!-- Rendered dynamically by JS (Featured Product or Empty Template Showcase) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu & Categories Section -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Kataloq</span>
+            <h2 class="section-title">Menyu</h2>
+          </div>
+
+          <div class="menu-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Məhsul axtar..."
+                aria-label="Məhsul axtar"
+              />
+            </div>
+
+            <div class="sort-box">
+              <label for="sortSelect" class="sr-only">Sıralama</label>
+              <select id="sortSelect" aria-label="Məhsulları sırala">
+                <option value="featured">Tövsiyə olunanlar</option>
+                <option value="price-asc">Qiymət: aşağıdan yuxarı</option>
+                <option value="price-desc">Qiymət: yuxarıdan aşağı</option>
+                <option value="rating">Ən yüksək reytinq</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food Categories Bar -->
+        <div class="categories-bar" id="categoriesBar" role="tablist" aria-label="Yemək kateqoriyaları">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Active Filter Banner -->
+        <div class="filter-status-bar hidden" id="filterStatusBar">
+          <span id="filterStatusText"></span>
+          <button type="button" class="text-link-btn" id="resetFiltersBtn">Hamısını göstər</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Empty Catalog State (When no products added yet) -->
+        <div class="empty-state hidden" id="emptyCatalogState">
+          <div class="empty-icon">✦</div>
+          <h3>Menyu hazırda boşdur</h3>
+          <p>Bu şablon yeni müştəriyə təhvil üçün sıfırlanıb. İlk məhsulları əlavə etmək üçün Admin Paneli açın.</p>
+          <button type="button" class="btn btn-gold" id="emptyAddProductBtn">+ Admin Paneldən məhsul əlavə et</button>
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state hidden" id="emptyMenuState">
+          <div class="empty-icon">🍽️</div>
+          <h3>Uyğun məhsul tapılmadı</h3>
+          <p>Axtarış sözünü dəyişin və ya bütün kateqoriyalara qayıdın.</p>
+          <button type="button" class="btn btn-outline-purple" id="clearSearchBtn">Filtrləri sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience / Platform Features Section -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Sistem Özəllikləri</span>
+          <h2 class="section-title">Hər Təamda Zəriflik və Rahat İdarəetmə</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.9 6.1 20l1.2-6.5L2.5 8.9l6.6-.9L12 2z" />
+              </svg>
+            </div>
+            <h3>Fərdiləşdirilən Brend</h3>
+            <p>Restoran adını, loqonu, əlaqə məlumatlarını və çatdırılma şərtlərini kod yazmadan Admin Paneldən yeniləyin.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+            </div>
+            <h3>Canlı Səbət &amp; Filtr</h3>
+            <p>Kateqoriyalar, ani axtarış, məhsul variantları və dinamik səbət hesablaması hər cihazda sürətli işləyir.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Təhlükəsiz Demo Rejimi</h3>
+            <p>Sifariş axını tam simulyasiya olunub: real ödəniş və ya xarici əməliyyat icra edilmir, test üçün idealdır.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Order Banner -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-content">
+            <span class="section-kicker">Sürətli Sifariş</span>
+            <h2 id="bannerDeliveryHeadline">50 ₼-dan yuxarı sifarişlərdə çatdırılma pulsuzdur</h2>
+            <p id="bannerSubtext">Məhsulları səbətə əlavə edin və demo sifariş axınını sınaqdan keçirin.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="bannerOrderBtn">
+            <span>Sifarişi tamamla</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand-logo">
+          <span class="brand-name" id="footerBrandName">RESTORANINIZ</span>
+        </a>
+        <p class="footer-desc" id="footerDesc">
+          Universal premium restoran və onlayn sifariş şablonu. Demo rejimində işləyir.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Naviqasiya</h4>
+        <ul>
+          <li><a href="#top">Ana Səhifə</a></li>
+          <li><a href="#menu">Menyu</a></li>
+          <li><a href="#experience">Özəlliklər</a></li>
+          <li><a href="#contact">Əlaqə</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Əlaqə &amp; İş Saatları</h4>
+        <ul id="footerContactList">
+          <!-- Populated dynamically by JS -->
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>İdarəetmə &amp; Promokodlar</h4>
+        <div id="footerPromosContainer">
+          <p class="footer-promo-note">Aktiv promokod əlavə edilməyib.</p>
+        </div>
+        <button type="button" class="mini-code-pill footer-admin-btn" id="footerAdminBtn">⚙️ Admin Panel</button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p id="footerCopyright">© 2026 RESTORANINIZ. Bütün hüquqlar qorunur.</p>
+      <p>Demo Rejimi — Real ödəniş və sifariş qəbul edilmir</p>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div class="mobile-cart-bar hidden" id="mobileCartBar">
+    <div class="mobile-cart-summary">
+      <span id="mobileCartCount">0 məhsul</span>
+      <strong id="mobileCartTotal">0.00 ₼</strong>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" id="mobileCartOpenBtn">Səbətə bax</button>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">Səbətiniz</h2>
+        <span class="drawer-subtitle" id="cartSubtitle">0 məhsul seçilib</span>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" class="text-link-btn hidden" id="clearCartBtn">Təmizlə</button>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Səbəti bağla">✕</button>
+      </div>
+    </div>
+
+    <div class="free-delivery-bar" id="freeDeliveryBar">
+      <div class="delivery-progress-text" id="deliveryProgressText">
+        Pulsuz çatdırılma üçün daha 50.00 ₼ əlavə edin
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="deliveryProgressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-items-container" id="cartItemsContainer">
+      <!-- Dynamic cart items -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <!-- Promo code -->
+      <form class="promo-form" id="promoForm">
+        <input
+          type="text"
+          id="promoInput"
+          placeholder="Promokod daxil et"
+          aria-label="Promokod daxil et"
+        />
+        <button type="submit" class="btn btn-outline-purple btn-sm">Tətbiq et</button>
+      </form>
+      <div class="promo-feedback hidden" id="promoFeedback"></div>
+
+      <!-- Summary Breakdown -->
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Məhsulların cəmi</span>
+          <span id="subtotalValue">0.00 ₼</span>
+        </div>
+        <div class="total-row discount-row hidden" id="discountRow">
+          <span>Endirim (<span id="appliedPromoLabel"></span>)</span>
+          <span id="discountValue">-0.00 ₼</span>
+        </div>
+        <div class="total-row">
+          <span>Çatdırılma</span>
+          <span id="deliveryValue">4.00 ₼</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Yekun məbləğ</span>
+          <strong id="grandTotalValue">0.00 ₼</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-gold btn-block" id="proceedCheckoutBtn">
+        <span>Sifariş ver (Demo)</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Dish Detail & Customization Modal -->
+  <div class="modal-backdrop hidden" id="dishModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog dish-modal" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+      <button type="button" class="close-btn modal-close" id="closeDishModalBtn" aria-label="Bağla">✕</button>
+      <div class="dish-modal-body" id="dishModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout & Order Tracking Modal (Demo Mode) -->
+  <div class="modal-backdrop hidden" id="checkoutModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+      <button type="button" class="close-btn modal-close" id="closeCheckoutModalBtn" aria-label="Bağla">✕</button>
+
+      <!-- Step 1: Checkout Form -->
+      <div id="checkoutFormView">
+        <div class="modal-header-block">
+          <span class="section-kicker">Demo Sifariş Axını</span>
+          <h2 id="checkoutModalTitle">Sifarişi Təsdiqlə</h2>
+        </div>
+
+        <div class="demo-warning-banner">
+          <strong>ℹ️ Demo Rejimi:</strong> Sistem nümayiş rejimində işləyir. Real sifariş göndərilmir və real ödəniş tutulmur.
+        </div>
+
+        <form id="checkoutForm" novalidate>
+          <!-- Delivery Method Toggle -->
+          <div class="segmented-control" role="radiogroup" aria-label="Çatdırılma üsulu">
+            <label class="segment-option">
+              <input type="radio" name="deliveryType" value="delivery" checked />
+              <span>Kuryerlə çatdırılma</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="deliveryType" value="pickup" />
+              <span>Restorandan özün götür</span>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerName">Ad və Soyad *</label>
+              <input type="text" id="customerName" name="customerName" placeholder="Ad və soyadınız" required />
+              <span class="field-error" id="errCustomerName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Əlaqə nömrəsi *</label>
+              <input type="tel" id="customerPhone" name="customerPhone" placeholder="+994 XX XXX XX XX" required />
+              <span class="field-error" id="errCustomerPhone"></span>
+            </div>
+          </div>
+
+          <div class="form-group" id="addressGroup">
+            <label for="customerAddress">Çatdırılma ünvanı *</label>
+            <input type="text" id="customerAddress" name="customerAddress" placeholder="Küçə, bina, mənzil" required />
+            <span class="field-error" id="errCustomerAddress"></span>
+          </div>
+
+          <div class="form-group hidden" id="pickupNotice">
+            <div class="info-banner" id="pickupAddressBanner">
+              📍 Təhvil nöqtəsi: <strong>Ünvan Admin Paneldən tənzimlənir</strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Ödəniş üsulu (Simulyasiya)</label>
+            <div class="payment-options">
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Nağd (Demo)" checked />
+                <span>💵 Nağd</span>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Qapıda kart (Demo)" />
+                <span>💳 Qapıda kart</span>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Onlayn kart (Demo)" />
+                <span>⚡ Onlayn (Demo)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNote">Qeyd (istəyə bağlı)</label>
+            <textarea id="orderNote" name="orderNote" rows="2" placeholder="Sifarişlə bağlı əlavə qeydlər..."></textarea>
+          </div>
+
+          <div class="checkout-summary-box">
+            <div class="summary-line">
+              <span>Sifariş tərkibi (<span id="checkoutItemsCount">0</span> məhsul)</span>
+              <strong id="checkoutTotalDisplay">0.00 ₼</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">
+            <span>Demo Sifarişi Təsdiqlə</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Live Order Confirmation & Tracking -->
+      <div id="orderSuccessView" class="hidden">
+        <div class="success-hero">
+          <div class="success-check">✓</div>
+          <span class="order-id-pill" id="confirmedOrderId">#DEMO-0000</span>
+          <h2>Demo Sifariş Qəbul Edildi!</h2>
+          <p id="confirmedOrderSubtitle">Bu sifariş yalnız nümayiş məqsədlidir — real ödəniş və çatdırılma icra edilməyib.</p>
+        </div>
+
+        <div class="tracker-steps" id="orderTrackerSteps">
+          <div class="tracker-step active" data-step="0">
+            <span class="step-dot">1</span>
+            <span class="step-label">Qəbul edildi</span>
+          </div>
+          <div class="tracker-step" data-step="1">
+            <span class="step-dot">2</span>
+            <span class="step-label">Hazırlanır</span>
+          </div>
+          <div class="tracker-step" data-step="2">
+            <span class="step-dot">3</span>
+            <span class="step-label">Yoldadır</span>
+          </div>
+          <div class="tracker-step" data-step="3">
+            <span class="step-dot">4</span>
+            <span class="step-label">Çatdırıldı</span>
+          </div>
+        </div>
+
+        <div class="confirmed-details" id="confirmedOrderDetails"></div>
+
+        <div class="success-actions">
+          <button type="button" class="btn btn-gold" id="continueShoppingBtn">Menyuya qayıt</button>
+          <button type="button" class="btn btn-outline-purple" id="viewHistoryFromSuccessBtn">Sifarişlərimə bax</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-backdrop hidden" id="ordersModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog orders-modal" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle">
+      <button type="button" class="close-btn modal-close" id="closeOrdersModalBtn" aria-label="Bağla">✕</button>
+      <div class="modal-header-block">
+        <span class="section-kicker">Demo Tarixçə</span>
+        <h2 id="ordersModalTitle">Sifarişlərim</h2>
+      </div>
+      <div class="orders-history-list" id="ordersHistoryList">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div class="modal-backdrop hidden" id="adminModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <button type="button" class="close-btn modal-close" id="closeAdminModalBtn" aria-label="Admin Paneli bağla">✕</button>
+
+      <div class="admin-header">
+        <div>
+          <span class="section-kicker">İdarəetmə Mərkəzi</span>
+          <h2 id="adminModalTitle">Admin Panel</h2>
+        </div>
+        <span class="demo-pill">Demo Rejimi</span>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs" role="tablist" aria-label="Admin bölmələri">
+        <button type="button" class="admin-tab active" data-admin-tab="products">Məhsullar</button>
+        <button type="button" class="admin-tab" data-admin-tab="branding">Brend &amp; Əlaqə</button>
+        <button type="button" class="admin-tab" data-admin-tab="catalog">Kateqoriya &amp; Promo</button>
+        <button type="button" class="admin-tab" data-admin-tab="system">Sifarişlər &amp; Şablon</button>
+      </div>
+
+      <!-- Tab 1: Products CRUD -->
+      <div class="admin-tab-panel" id="adminTabProducts">
+        <form id="adminProductForm" class="admin-card-box">
+          <div class="admin-box-header">
+            <h3 id="adminProductFormTitle">Yeni Məhsul Əlavə Et</h3>
+            <button type="button" class="text-link-btn hidden" id="cancelEditProductBtn">Redaktəni ləğv et</button>
+          </div>
+
+          <input type="hidden" id="prodEditId" value="" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prodName">Məhsul adı *</label>
+              <input type="text" id="prodName" placeholder="Məs: Özəl Steyk" required />
+            </div>
+            <div class="form-group">
+              <label for="prodCategory">Kateqoriya *</label>
+              <select id="prodCategory" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid three-col">
+            <div class="form-group">
+              <label for="prodPrice">Qiymət (₼) *</label>
+              <input type="number" id="prodPrice" step="0.1" min="0.1" placeholder="24.50" required />
+            </div>
+            <div class="form-group">
+              <label for="prodWeight">Çəki / Həcm</label>
+              <input type="text" id="prodWeight" placeholder="280 q" />
+            </div>
+            <div class="form-group">
+              <label for="prodPrepTime">Hazırlanma müddəti</label>
+              <input type="text" id="prodPrepTime" placeholder="20 dəq" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prodBadge">Etiket / Rozet (istəyə bağlı)</label>
+              <input type="text" id="prodBadge" placeholder="Məs: Yeni, Şefin Seçimi" />
+            </div>
+            <div class="form-group">
+              <label for="prodCalories">Kalori (istəyə bağlı)</label>
+              <input type="text" id="prodCalories" placeholder="Məs: 540 kkal" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prodDescription">Qısa təsvir</label>
+            <textarea id="prodDescription" rows="2" placeholder="Məhsulun tərkibi və özəlliyi..."></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prodOptionLabel">Variant başlığı</label>
+              <input type="text" id="prodOptionLabel" placeholder="Məs: Porsiya və ya Sous" />
+            </div>
+            <div class="form-group">
+              <label for="prodOptions">Variantlar (vergüllə ayırın)</label>
+              <input type="text" id="prodOptions" placeholder="Standart, Böyük, Acılı" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Məhsul şəkli (Fayl yükləyin və ya link daxil edin)</label>
+            <div class="image-upload-row">
+              <label class="btn btn-outline-purple btn-sm file-upload-label">
+                <span>📁 Şəkil seç</span>
+                <input type="file" id="prodImageFile" accept="image/*" hidden />
+              </label>
+              <input type="url" id="prodImageUrl" placeholder="və ya şəkil linki (https://...)" />
+            </div>
+            <div class="image-preview-wrap hidden" id="prodImagePreviewWrap">
+              <img id="prodImagePreview" src="" alt="Önizləmə" />
+              <button type="button" class="text-link-btn" id="clearProdImageBtn">Şəkli sil</button>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="prodHeroFeatured" />
+            <span>Ana səhifə Hero vitrinində göstər</span>
+          </label>
+
+          <button type="submit" class="btn btn-gold btn-block" id="saveProductBtn">
+            <span>+ Məhsulu Əlavə Et</span>
+          </button>
+        </form>
+
+        <div class="admin-list-section">
+          <div class="admin-box-header">
+            <h3>Mövcud Məhsullar (<span id="adminProductsCount">0</span>)</h3>
+          </div>
+          <div class="admin-items-list" id="adminProductsList"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Branding, Logo & Contact Settings -->
+      <div class="admin-tab-panel hidden" id="adminTabBranding">
+        <form id="adminBrandingForm" class="admin-card-box">
+          <h3>Restoran Adı, Loqo və Əlaqə Məlumatları</h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfgRestaurantName">Restoran / Brend adı *</label>
+              <input type="text" id="cfgRestaurantName" required placeholder="Məs: Qızıl Mətbəx" />
+            </div>
+            <div class="form-group">
+              <label for="cfgTagline">Alt başlıq (Tagline)</label>
+              <input type="text" id="cfgTagline" placeholder="Premium Mətbəx & Çatdırılma" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Loqo şəkli (Fayl yükləyin və ya URL daxil edin; boş qalsa standart gerb görünər)</label>
+            <div class="image-upload-row">
+              <label class="btn btn-outline-purple btn-sm file-upload-label">
+                <span>📁 Loqo yüklə</span>
+                <input type="file" id="cfgLogoFile" accept="image/*" hidden />
+              </label>
+              <input type="url" id="cfgLogoUrl" placeholder="və ya loqo linki (https://...)" />
+            </div>
+            <div class="image-preview-wrap hidden" id="cfgLogoPreviewWrap">
+              <img id="cfgLogoPreview" src="" alt="Loqo önizləmə" />
+              <button type="button" class="text-link-btn" id="resetLogoBtn">Standart loqoya qaytar</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfgHeroTitle">Hero Başlığı</label>
+              <input type="text" id="cfgHeroTitle" placeholder="Dadın yeni ünvanı" />
+            </div>
+            <div class="form-group">
+              <label for="cfgHeroEyebrow">Üst Qeyd (Eyebrow)</label>
+              <input type="text" id="cfgHeroEyebrow" placeholder="Onlayn Menyu & Sürətli Sifariş" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfgHeroSubtitle">Hero Təsviri</label>
+            <textarea id="cfgHeroSubtitle" rows="2"></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfgPhone">Telefon nömrəsi</label>
+              <input type="text" id="cfgPhone" placeholder="+994 XX XXX XX XX" />
+            </div>
+            <div class="form-group">
+              <label for="cfgEmail">E-poçt ünvanı</label>
+              <input type="email" id="cfgEmail" placeholder="info@restoran.az" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfgAddress">Ünvan</label>
+              <input type="text" id="cfgAddress" placeholder="Şəhər, küçə, bina" />
+            </div>
+            <div class="form-group">
+              <label for="cfgWorkingHours">İş saatları</label>
+              <input type="text" id="cfgWorkingHours" placeholder="Hər gün: 10:00 – 23:00" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfgDeliveryFee">Çatdırılma haqqı (₼)</label>
+              <input type="number" id="cfgDeliveryFee" min="0" step="0.5" />
+            </div>
+            <div class="form-group">
+              <label for="cfgFreeThreshold">Pulsuz çatdırılma limiti (₼)</label>
+              <input type="number" id="cfgFreeThreshold" min="0" step="1" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">
+            <span>Dəyişiklikləri Yadda Saxla</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Tab 3: Categories & Promo Codes -->
+      <div class="admin-tab-panel hidden" id="adminTabCatalog">
+        <div class="admin-card-box">
+          <h3>Kateqoriyalar</h3>
+          <form id="adminCategoryForm" class="inline-admin-form">
+            <input type="text" id="catIconInput" placeholder="İkon (🍕)" maxlength="4" value="🍽️" />
+            <input type="text" id="catNameInput" placeholder="Yeni kateqoriya adı" required />
+            <button type="submit" class="btn btn-gold btn-sm">Əlavə et</button>
+          </form>
+          <div class="admin-chip-list" id="adminCategoriesList"></div>
+        </div>
+
+        <div class="admin-card-box">
+          <h3>Demo Promokodlar</h3>
+          <form id="adminPromoForm" class="inline-admin-form">
+            <input type="text" id="promoCodeInput" placeholder="KOD (məs: ENDIRIM10)" required />
+            <input type="number" id="promoPercentInput" min="1" max="90" placeholder="%" required />
+            <button type="submit" class="btn btn-outline-purple btn-sm">Əlavə et</button>
+          </form>
+          <div class="admin-chip-list" id="adminPromosList"></div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Orders & Template Reset/Export -->
+      <div class="admin-tab-panel hidden" id="adminTabSystem">
+        <div class="admin-card-box">
+          <div class="admin-box-header">
+            <h3>Demo Sifarişlər (<span id="adminOrdersCount">0</span>)</h3>
+            <button type="button" class="text-link-btn" id="clearAdminOrdersBtn">Sifarişləri təmizlə</button>
+          </div>
+          <div class="admin-items-list" id="adminOrdersList"></div>
+        </div>
+
+        <div class="admin-card-box">
+          <h3>Şablon Yedəkləmə və Sıfırlama</h3>
+          <p class="admin-help-text">
+            Qurduğunuz məhsulları və brend parametrlərini JSON faylı kimi ixrac edə və ya saytı yenidən təmiz təhvil vəziyyətinə qaytara bilərsiniz.
+          </p>
+          <div class="admin-system-actions">
+            <button type="button" class="btn btn-outline-purple btn-sm" id="exportTemplateBtn">⬇ JSON İxrac Et</button>
+            <label class="btn btn-outline-purple btn-sm file-upload-label">
+              <span>⬆ JSON İdxal Et</span>
+              <input type="file" id="importTemplateInput" accept="application/json" hidden />
+            </label>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="resetTemplateBtn">↺ Təhvil Vəziyyətinə Sıfırla</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
